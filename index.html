@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — a calm kanban board</title>
+  <meta name="description" content="A fast, offline kanban board with drag & drop. No account, no server — your board lives in your browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">TaskFlow</span>
+    </div>
+    <div class="topbar__actions">
+      <span id="counter" class="counter" aria-live="polite"></span>
+      <button id="clearDone" class="btn btn--ghost" type="button">Clear done</button>
+      <button id="reset" class="btn btn--ghost" type="button">Reset</button>
+    </div>
+  </header>
+
+  <main class="board" id="board">
+    <!-- Columns are rendered by app.js -->
+  </main>
+
+  <!-- New task template lives in each column footer; dialog handles editing -->
+  <dialog id="editor" class="editor">
+    <form method="dialog" class="editor__form" id="editorForm">
+      <h2 class="editor__title" id="editorTitle">Edit task</h2>
+      <label class="field">
+        <span class="field__label">Title</span>
+        <input class="field__input" id="taskTitle" name="title" maxlength="120" required autocomplete="off" />
+      </label>
+      <label class="field">
+        <span class="field__label">Notes</span>
+        <textarea class="field__input field__input--area" id="taskNotes" name="notes" rows="3" maxlength="500"></textarea>
+      </label>
+      <label class="field">
+        <span class="field__label">Priority</span>
+        <select class="field__input" id="taskPriority" name="priority">
+          <option value="low">Low</option>
+          <option value="normal" selected>Normal</option>
+          <option value="high">High</option>
+        </select>
+      </label>
+      <div class="editor__actions">
+        <button class="btn btn--ghost" value="cancel" type="submit">Cancel</button>
+        <button class="btn btn--primary" value="save" id="saveTask" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="foot">
+    <span>Built with vanilla JS — no framework, no backend.</span>
+    <a href="https://github.com/Ansagan359/taskflow-board" target="_blank" rel="noopener">Source on GitHub</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
